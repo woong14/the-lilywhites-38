@@ -10,24 +10,24 @@
 <small>THE LILYWHITES &nbsp; / &nbsp; FAN BUDGET</small>
 <h1>토트넘을 응원하는 데<br>평생 얼마가 들까?</h1>
 <div aria-live="polite">15세부터 65세까지 · 50년 예상 지출<strong id="total"></strong><span id="annual"></span></div></header>
-<form id="form" novalidate>
-<section><h2>01 &nbsp; 매년 쓰는 돈</h2>
-<label>중계 · 월 2만 원 ×<span><input type="number" value="10" max="12">개월</span></label>
-<label>야식 · 월<span><input type="number" value="3" step="0.0001">만 원</span></label>
-<label>유니폼 · 연<span><input type="number" value="15" step="0.0001">만 원</span></label>
-<label>굿즈 · 연<span><input type="number" value="3" step="0.0001">만 원</span></label>
-<label>단체관람과 모임 · 연<span><input type="number" value="5" step="0.0001">만 원</span></label>
+<form id="form" autocomplete="off" novalidate>
+<section><h2>01 &nbsp; 매년 쓰는 돈</h2><p>해당하는 항목만 입력하세요. 빈칸은 0으로 계산합니다.</p>
+<label>중계 · 월 2만 원 ×<span><input type="number" max="12">개월</span></label>
+<label>야식 · 월<span><input type="number" step="0.0001">만 원</span></label>
+<label>유니폼 · 연<span><input type="number" step="0.0001">만 원</span></label>
+<label>굿즈 · 연<span><input type="number" step="0.0001">만 원</span></label>
+<label>단체관람과 모임 · 연<span><input type="number" step="0.0001">만 원</span></label>
 <p>야식은 비시즌까지 포함한 월평균으로 적어 주세요.</p></section>
 <section><h2>02 &nbsp; 영국 직관 여행</h2>
-<label>한 번에 쓰는 돈<span><input type="number" value="500" step="0.0001">만 원</span></label>
-<label>평생 직관 여행<span><input type="number" value="2">회</span></label></section>
+<label>한 번에 쓰는 돈<span><input type="number" step="0.0001">만 원</span></label>
+<label>평생 직관 여행<span><input type="number">회</span></label></section>
 <section><h2>나의 50년 결산</h2><div id="breakdown"></div>
 <p>물가와 환율이 그대로라고 가정했어요. 직관 여행비는 입력한 횟수만큼만 더합니다.</p>
 </section>
 <section id="time"><h2>03 &nbsp; 토트넘에 쓴 시간</h2>
-<label>라이브 시청 · 시즌당<span><input type="number" value="50">경기</span></label>
-<label>하이라이트 · 시즌당<span><input type="number" value="0">경기</span></label>
-<label>팬카페 활동 · 하루<span><input type="number" value="20" max="1440">분</span></label>
+<label>라이브 시청 · 시즌당<span><input type="number">경기</span></label>
+<label>하이라이트 · 시즌당<span><input type="number">경기</span></label>
+<label>팬카페 활동 · 하루<span><input type="number" max="1440">분</span></label>
 <p>라이브 한 경기당 2시간 · 하이라이트 한 편당 10분<br>팬카페 활동은 1년 365일로 계산합니다.</p>
 <div id="timeResult" aria-live="polite"></div>
 <nav><button type="button" id="copy">댓글용 결과 복사</button><button type="reset">초기화</button></nav><p id="msg" role="status"></p><textarea hidden readonly rows="4" aria-label="계산 결과"></textarea></section>
@@ -41,7 +41,7 @@ function calc([m,f,u,g,c,t,v]){
  return {year,trip,all:year*50+trip,parts:[...items.map(x=>x*50),trip]}
 }
 let comment='';
-fields.forEach(x=>{x.min=0;x.inputMode=x.step?'decimal':'numeric';x.placeholder='0';x.addEventListener('focus',()=>x.select())});
+fields.forEach(x=>{x.min=0;x.inputMode=x.step?'decimal':'numeric';x.addEventListener('focus',()=>x.select())});
 function duration(min){
  const h=Math.floor(min/60),m=min%60;
  return [h?h.toLocaleString('ko-KR')+'시간':'',m||!h?m+'분':''].filter(Boolean).join(' ')
