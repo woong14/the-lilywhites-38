@@ -54,7 +54,7 @@ function timeResult(){
  box.textContent='경기 수는 0 이상의 정수로 입력해 주세요. 하루 활동 시간은 0~1440분까지 가능합니다.';return ''}
  const days=Math.floor(life/1440),long=days?days.toLocaleString('ko-KR')+'일'+(life%1440?' '+duration(life%1440):''):duration(life);
  box.innerHTML=parts.map((p,i)=>'<div class="row">'+['라이브','하이라이트','팬카페'][i]+' · 50년<b>'+duration(p*50)+'</b></div>').join('')+'<div class="row">1년 합계<b>'+duration(year)+'</b></div><div class="summary">50년 합계<strong>'+duration(life)+'</strong>'+(days?'하루 24시간 기준 '+long:'')+'</div>';
- return '1년 '+duration(year)+' / 50년 '+duration(life)+(days?' ('+long+')':'')
+ return '1년 '+duration(year)+' /\n50년 '+duration(life)+(days?' ('+long+')':'')
 }
 function update(){
  const time=timeResult();
@@ -66,7 +66,7 @@ function update(){
  el('annual').textContent=ok?'매년 '+fmt(year)+' + 평생 직관 '+fmt(trip):'';
  if(!ok){el('breakdown').textContent=n===0?'구독 기간은 0부터 12까지 정수로 입력하세요.':'금액은 0원 이상으로 입력하고 횟수는 정수로 적어 주세요.';return}
  el('breakdown').innerHTML=[...parts,all].map((x,i)=>'<div class="row">'+(names[i]||'50년 합계')+'<b>'+fmt(x)+'</b></div>').join('');
- comment='나의 토트넘 50년 예상 지출은 '+fmt(all)+'! 🤍\n매년 '+fmt(year)+' / 평생 직관 '+fields[6].value*1+'회 '+fmt(trip)+'\n토트넘에 쓴 시간 🤍 '+time+'\nCOYS!';
+ comment='나의 토트넘 50년 예상 지출은 '+fmt(all)+'! 🤍\n매년 '+fmt(year)+' / 평생 직관 '+fields[6].value*1+'회 '+fmt(trip)+'\n\n토트넘에 쓴 시간 🤍\n'+time;
 }
 el('form').oninput=update;el('form').onreset=()=>setTimeout(update,0);el('form').onsubmit=e=>e.preventDefault();
 el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(comment);el('msg').textContent='복사했어요. 카페 댓글에 붙여넣어 보세요.'}catch{area.hidden=false;area.value=comment;area.select();el('msg').textContent='아래 결과를 길게 눌러 복사해 주세요.'}};
