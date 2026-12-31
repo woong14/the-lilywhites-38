@@ -4,7 +4,7 @@
 <meta name="description" content="내가 쓰는 중계료부터 런던 직관까지. 원하는 기간 동안 토트넘에 쓴 돈과 시간를 계산해 보세요.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef2f8;color:#101f42;font:15px/1.5 system-ui,'Malgun Gothic',sans-serif;word-break:keep-all}main{max-width:640px;margin:auto;padding:26px 14px}header{background:#101e43;color:white;border-radius:22px;padding:26px;position:relative;overflow:hidden}small{font:bold 11px Arial;letter-spacing:2px;color:#90e8d6}h1{font-size:clamp(23px,5vw,31px);line-height:1.3;letter-spacing:-1px;margin:16px 0 24px}svg{position:absolute;right:-25px;top:-25px;width:160px;opacity:.16}header div{border-top:1px dashed #536181;padding-top:18px;color:#cdd9ef}strong{display:block;font-size:clamp(27px,7vw,39px);color:#94ffde;overflow-wrap:anywhere;letter-spacing:-1px}section{background:white;margin-top:14px;padding:20px;border-radius:18px}h2{font-size:17px;margin:0 0 14px}label,summary,.row{display:flex;align-items:center;justify-content:space-between;gap:5px}label,.row{padding:8px 0}label span{display:flex;align-items:center;gap:7px;min-width:133px;justify-content:flex-end}input{width:99px;font:inherit;font-weight:bold;color:#12274e;text-align:right;border:1px solid #d6deec;background:#f6f8fc;border-radius:9px;padding:9px 5px;font-size:16px}input:focus{outline:2px solid #439b94}p,footer{color:#53637b;font-size:13px;margin:8px 0}button{cursor:pointer;padding:12px 16px;background:#142851;color:white;border:none;border-radius:10px;font:inherit;font-weight:bold}nav{display:flex;gap:8px;margin-top:16px}button:first-child{flex:1}button+button{background:#dfe6f1;color:#142851}footer{text-align:center;margin:18px 0}#msg{text-align:center}b{font-variant-numeric:tabular-nums}summary{cursor:pointer;font-weight:bold}.row{border-top:1px solid #edf1f7}#detail{margin-top:14px}textarea{width:100%} @media(max-width:400px){section,header{padding:17px}body{font-size:14px}svg{width:120px}main{padding:12px 10px}}
-#timeResult{margin-top:18px}#timeResult b{text-align:right}#timeResult .summary{background:#101e43;color:white;border-radius:14px;padding:16px;margin-top:10px}#timeResult strong{font-size:24px}#timeResult .row{flex-wrap:wrap}#copy:disabled{opacity:.5}#ages{display:flex;gap:14px}#ages label{flex:1;display:block;padding:0}select{display:block;width:100%;margin-top:6px;padding:10px 6px;font:inherit;font-size:16px;background:#f6f8fc;border:1px solid #d6deec;color:#12274e;border-radius:9px}#hint{margin-bottom:0;color:#166861}</style>
+#timeResult{margin-top:18px}#timeResult b{text-align:right}#timeResult .summary{background:#101e43;color:white;border-radius:14px;padding:16px;margin-top:10px}#timeResult strong{font-size:24px}#timeResult .row{flex-wrap:wrap}#copy:disabled{opacity:.5}#ages{display:flex;gap:14px}#ages label{flex:1;display:block;padding:0}select{display:block;width:100%;margin-top:6px;padding:10px 6px;font:inherit;font-size:16px;background:#f6f8fc;border:1px solid #d6deec;color:#12274e;border-radius:9px}#hint{margin-bottom:0;color:#166861}input[data-money]{appearance:textfield}input[data-money]::-webkit-inner-spin-button{appearance:none}.video{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 0;flex-wrap:wrap}.video span{display:flex;align-items:center;gap:5px;margin-left:auto}.video button{padding:5px;width:34px;font-size:19px}.video input{width:66px;appearance:textfield}.video input::-webkit-inner-spin-button{appearance:none}</style>
 <main><header>
 <svg viewBox="0 0 140 140" stroke="white" stroke-width="2" fill="none"><circle cx="70" cy="70" r="64"/><path d="M70 41 98 61 87 94 53 94 42 61Z M70 41V18L49 10M70 18 91 10M98 61 121 54 123 34M121 54 134 74M87 94 102 114 120 110M102 114 88 131M53 94 38 114 20 110M38 114 52 131M42 61 19 54 17 34M19 54 6 74"/></svg>
 <small>THE LILYWHITES &nbsp; / &nbsp; FAN BUDGET</small>
@@ -14,13 +14,13 @@
 <section><h2>응원 기간</h2><div id="ages"><label>몇 살부터<select id="start" required><option value="">선택</option></select></label><label>몇 살까지<select id="end" required><option value="">선택</option></select></label></div><p id="hint" aria-live="polite"></p></section>
 <section><h2>01 &nbsp; 매년 쓰는 돈</h2><p>해당하는 항목만 입력하세요. 빈칸은 0으로 계산합니다.</p>
 <label>중계 · 월 2만 원 ×<span><input type="number" max="12">개월</span></label>
-<label>야식 · 월<span><input type="number" step="0.0001">만 원</span></label>
-<label>유니폼 · 연<span><input type="number" step="0.0001">만 원</span></label>
-<label>굿즈 · 연<span><input type="number" step="0.0001">만 원</span></label>
-<label>단체관람과 모임 · 연<span><input type="number" step="0.0001">만 원</span></label>
-<p>야식은 비시즌까지 포함한 월평균으로 적어 주세요.</p></section>
+<label>야식 · 월<span><input type="number" step="any" data-money>만 원</span></label>
+<label>유니폼 · 연<span><input type="number" step="any" data-money>만 원</span></label>
+<label>굿즈 · 연<span><input type="number" step="any" data-money>만 원</span></label>
+<label>단체관람과 모임 · 연<span><input type="number" step="any" data-money>만 원</span></label>
+<p>야식은 비시즌까지 포함한 월평균으로 적어 주세요.<br>금액은 입력칸을 클릭하고 휠을 돌리면 0.1만 원씩 조절됩니다.</p></section>
 <section><h2>02 &nbsp; 영국 직관 여행</h2>
-<label>한 번에 쓰는 돈<span><input type="number" step="0.0001">만 원</span></label>
+<label>한 번에 쓰는 돈<span><input type="number" step="any" data-money>만 원</span></label>
 <label>기간 내 직관 여행<span><input type="number">회</span></label></section>
 <section><h2><span id="summaryTitle">나의 지출 결산</span></h2><div id="breakdown"></div>
 <p>물가와 환율이 그대로라고 가정했어요. 직관 여행비는 입력한 횟수만큼만 더합니다.</p>
@@ -29,7 +29,9 @@
 <label>라이브 시청 · 시즌당<span><input type="number">경기</span></label>
 <label>하이라이트 · 시즌당<span><input type="number">경기</span></label>
 <label>팬카페 활동 · 하루<span><input type="number" max="1440">분</span></label>
-<p>라이브 한 경기당 2시간 · 하이라이트 한 편당 10분<br>팬카페 활동은 1년 365일로 계산합니다.</p>
+<div class="video"><label for="video">축구 유튜브 · 주당</label><span><button type="button" id="less" aria-label="유튜브 30분 줄이기">−</button><input id="video" type="number" step="0.5">시간<button type="button" id="more" aria-label="유튜브 30분 늘리기">+</button></span></div>
+<p>프리뷰 · 리뷰 · 이적 소식 · 선수 평가 등<br>하이라이트를 제외하고 0.5시간(30분)씩 조절하세요.</p>
+<p>라이브 한 경기당 2시간 · 하이라이트 한 편당 10분<br>팬카페 활동은 1년 365일로 계산합니다.<br>유튜브 시청은 1년 52주로 계산합니다.</p>
 <div id="timeResult" aria-live="polite"></div>
 <nav><button type="button" id="copy">댓글용 결과 복사</button><button type="reset">초기화</button></nav><p id="msg" role="status"></p><textarea hidden readonly rows="4" aria-label="계산 결과"></textarea></section>
 </form><footer>입력값은 이 기기에서만 계산합니다. &nbsp; COYS!</footer></main>
@@ -47,18 +49,37 @@ function calc([m,f,u,g,c,t,v],years){
 }
 let comment='';
 fields.forEach(x=>{x.min=0;x.inputMode=x.step?'decimal':'numeric';x.addEventListener('focus',()=>x.select())});
+function adjust(x,dir){
+ const scale=x.id==='video'?2:x.hasAttribute('data-money')?10:1;
+ const current=Math.round((Number(x.value)||0)*scale*1e6)/1e6;
+ const tick=dir>0?Math.floor(current)+1:Math.ceil(current)-1;
+ x.value=Math.max(0,Math.min(x.max?Number(x.max):Infinity,tick/scale));
+ update()
+}
+fields.forEach(x=>{
+ x.addEventListener('keydown',e=>{
+ if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();adjust(x,e.key==='ArrowUp'?1:-1)}
+ });
+ x.addEventListener('wheel',e=>{
+ if(e.ctrlKey||!e.deltaY||document.activeElement!==x)return;
+ e.preventDefault();adjust(x,e.deltaY<0?1:-1)
+ },{passive:false})
+});
+el('less').onclick=()=>adjust(el('video'),-1);
+el('more').onclick=()=>adjust(el('video'),1);
 function duration(min){
  const h=Math.floor(min/60),m=min%60;
  return [h?h.toLocaleString('ko-KR')+'시간':'',m||!h?m+'분':''].filter(Boolean).join(' ')
 }
 function timeResult(years){
- const inputs=fields.slice(7),[live,high,cafe]=inputs.map(x=>Number(x.value));
- const parts=[live*120,high*10,cafe*365],year=parts.reduce((a,b)=>a+b,0),life=year*years;
+ const inputs=fields.slice(7),[live,high,cafe,video]=inputs.map(x=>Number(x.value));
+ const parts=[live*120,high*10,cafe*365,video*60*52],year=parts.reduce((a,b)=>a+b,0),life=year*years;
  const box=el('timeResult');
+ if(!el('video').validity.valid){box.textContent='유튜브 시청 시간은 0 이상으로 0.5시간씩 입력해 주세요.';return ''}
  if(inputs.some(x=>!x.validity.valid)||!Number.isSafeInteger(life)){
  box.textContent='경기 수는 0 이상의 정수로 입력해 주세요. 하루 활동 시간은 0~1440분까지 가능합니다.';return ''}
  const days=Math.floor(life/1440),long=days?days.toLocaleString('ko-KR')+'일'+(life%1440?' '+duration(life%1440):''):duration(life);
- box.innerHTML=parts.map((p,i)=>'<div class="row">'+['라이브','하이라이트','팬카페'][i]+' · '+years+'년<b>'+duration(p*years)+'</b></div>').join('')+'<div class="row">1년 합계<b>'+duration(year)+'</b></div><div class="summary">'+years+'년 합계<strong>'+duration(life)+'</strong>'+(days?'하루 24시간 기준 '+long:'')+'</div>';
+ box.innerHTML=parts.map((p,i)=>'<div class="row">'+['라이브','하이라이트','팬카페','유튜브'][i]+' · '+years+'년<b>'+duration(p*years)+'</b></div>').join('')+'<div class="row">1년 합계<b>'+duration(year)+'</b></div><div class="summary">'+years+'년 합계<strong>'+duration(life)+'</strong>'+(days?'하루 24시간 기준 '+long:'')+'</div>';
  return '1년 '+duration(year)+' /\n'+years+'년 '+duration(life)+(days?' ('+long+')':'')
 }
 function update(){
